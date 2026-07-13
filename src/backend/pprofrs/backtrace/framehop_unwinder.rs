@@ -50,6 +50,22 @@ fn get_regs_from_context(ucontext: *mut c_void) -> Option<(UnwindRegsNative, u64
     ))
 }
 
+#[cfg(all(target_arch = "loongarch64", target_os = "linux"))]
+fn get_regs_from_context(ucontext: *mut c_void) -> Option<(UnwindRegsNative, u64)> {
+    let ucontext: *mut ucontext_t = ucontext as *mut ucontext_t;
+    if ucontext.is_null() {
+        return None;
+    }
+    let mcontext = unsafe { &(*ucontext).uc_mcontext };
+    Some((
+        UnwindRegsNative::new(
+            mcontext.__gregs[1] as u64,
+            mcontext.__gregs[3] as u64,
+            mcontext.__gregs[22] as u64,
+        ),
+        mcontext.__pc as u64,
+    ))
+}
 #[cfg(all(target_arch = "aarch64", target_os = "linux"))]
 fn get_regs_from_context(ucontext: *mut c_void) -> Option<(UnwindRegsNative, u64)> {
     let ucontext: *mut ucontext_t = ucontext as *mut ucontext_t;
