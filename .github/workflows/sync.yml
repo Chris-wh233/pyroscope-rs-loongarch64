@@ -1,0 +1,39 @@
+name: Auto Sync pyroscope-rs LoongArch64
+
+on:
+  schedule:
+    - cron: '0 16 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.repository == 'Chris-wh233/pyroscope-rs-loongarch64'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch latest unprocessed version
+        id: version
+        run: |
+          chmod +x ./scripts/fetch_version.sh
+          tag="$(./scripts/fetch_version.sh)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+          if [ -n "$tag" ]; then
+            echo "Need process tag: $tag"
+          else
+            echo "No new tag to process."
+          fi
+
+      - name: Build patched branch
+        if: steps.version.outputs.tag != ''
+        run: |
+          chmod +x ./scripts/ci.sh
+          ./scripts/ci.sh "${{ steps.version.outputs.tag }}"
