@@ -17,7 +17,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 
+          token: ${{ secrets.ACTION_TOKEN }}
 
       - name: Fetch latest unprocessed version
         id: version
