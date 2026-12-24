@@ -16,7 +16,7 @@ pub mod mimalloc;
     any(
         all(
             target_os = "linux",
-            any(target_arch = "x86_64", target_arch = "aarch64")
+            any(target_arch = "x86_64", target_arch = "aarch64", target_arch = "loongarch64")
         ),
         all(
             target_os = "macos",
@@ -30,7 +30,7 @@ pub mod pprof;
     any(
         all(
             target_os = "linux",
-            any(target_arch = "x86_64", target_arch = "aarch64")
+            any(target_arch = "x86_64", target_arch = "aarch64", target_arch = "loongarch64")
         ),
         all(
             target_os = "macos",
@@ -45,7 +45,7 @@ mod pprofrs;
     any(
         all(
             target_os = "linux",
-            any(target_arch = "x86_64", target_arch = "aarch64")
+            any(target_arch = "x86_64", target_arch = "aarch64", target_arch = "loongarch64")
         ),
         all(
             target_os = "macos",
@@ -61,7 +61,7 @@ pub use pprof::*;
     not(any(
         all(
             target_os = "linux",
-            any(target_arch = "x86_64", target_arch = "aarch64")
+            any(target_arch = "x86_64", target_arch = "aarch64", target_arch = "loongarch64")
         ),
         all(
             target_os = "macos",
